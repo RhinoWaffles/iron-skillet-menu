@@ -1,0 +1,388 @@
+/* Iron Skillet Menu — Frontend Styles */
+
+/* =========================================================================
+   CSS Custom Properties
+   ========================================================================= */
+
+.ism-menu {
+	--ism-color-primary:     #c0392b;
+	--ism-color-sale:        #e74c3c;
+	--ism-color-struck:      #999;
+	--ism-color-badge-bg:    #e74c3c;
+	--ism-color-badge-text:  #fff;
+	--ism-color-heading:     #1a1a1a;
+	--ism-color-text:        #444;
+	--ism-color-muted:       #777;
+	--ism-color-border:      #e8e8e8;
+	--ism-color-card-bg:     #fff;
+	--ism-color-cat-bg:      #f9f9f9;
+	--ism-radius:            6px;
+	--ism-shadow:            0 1px 4px rgba(0, 0, 0, 0.08);
+	--ism-gap:               20px;
+
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.ism-menu *,
+.ism-menu *::before,
+.ism-menu *::after {
+	box-sizing: inherit;
+}
+
+/* =========================================================================
+   No items message
+   ========================================================================= */
+
+.ism-no-items {
+	text-align: center;
+	color: var(--ism-color-muted);
+	padding: 40px 20px;
+	font-style: italic;
+}
+
+/* =========================================================================
+   Category sections
+   ========================================================================= */
+
+.ism-category {
+	margin-bottom: 40px;
+}
+
+.ism-category:last-child {
+	margin-bottom: 0;
+}
+
+.ism-category-name {
+	font-size: 1.5em;
+	font-weight: 700;
+	color: var(--ism-color-heading);
+	margin: 0 0 16px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid var(--ism-color-primary);
+	display: inline-block;
+}
+
+/* =========================================================================
+   Items container — shared
+   ========================================================================= */
+
+.ism-items {
+	display: flex;
+	flex-direction: column;
+	gap: var(--ism-gap);
+}
+
+/* =========================================================================
+   Individual item card — shared base styles
+   ========================================================================= */
+
+.ism-item {
+	background: var(--ism-color-card-bg);
+	border: 1px solid var(--ism-color-border);
+	border-radius: var(--ism-radius);
+	box-shadow: var(--ism-shadow);
+	overflow: hidden;
+	transition: box-shadow 0.15s ease;
+}
+
+.ism-item:hover {
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.ism-item--featured {
+	border-color: var(--ism-color-primary);
+	border-width: 2px;
+}
+
+/* =========================================================================
+   Item content area
+   ========================================================================= */
+
+.ism-item__content {
+	padding: 14px 16px;
+}
+
+.ism-item__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 6px;
+}
+
+.ism-item__title {
+	font-size: 1.1em;
+	font-weight: 700;
+	color: var(--ism-color-heading);
+	margin: 0;
+	line-height: 1.3;
+}
+
+.ism-item__description {
+	font-size: 0.9em;
+	color: var(--ism-color-text);
+	margin: 0 0 10px;
+	line-height: 1.5;
+}
+
+.ism-item__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 10px;
+	padding-top: 10px;
+	border-top: 1px solid var(--ism-color-border);
+}
+
+/* =========================================================================
+   Thumbnail
+   ========================================================================= */
+
+.ism-item__thumbnail {
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.ism-thumbnail-img {
+	display: block;
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+
+/* =========================================================================
+   Price
+   ========================================================================= */
+
+.ism-item__price {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ism-price {
+	font-weight: 700;
+	font-size: 1.05em;
+}
+
+.ism-price--regular {
+	color: var(--ism-color-primary);
+}
+
+.ism-price--sale {
+	color: var(--ism-color-sale);
+}
+
+.ism-price--struck {
+	text-decoration: line-through;
+	color: var(--ism-color-struck);
+	font-weight: 400;
+	font-size: 0.9em;
+}
+
+/* =========================================================================
+   Featured badge
+   ========================================================================= */
+
+.ism-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 20px;
+	font-size: 0.75em;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.ism-badge--special {
+	background: var(--ism-color-badge-bg);
+	color: var(--ism-color-badge-text);
+}
+
+/* =========================================================================
+   Dietary icons
+   ========================================================================= */
+
+.ism-item__dietary {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.ism-dietary-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.1em;
+	cursor: default;
+	position: relative;
+	line-height: 1;
+	padding: 2px;
+	border-radius: 3px;
+	transition: background 0.1s ease;
+}
+
+.ism-dietary-icon:hover {
+	background: rgba(0, 0, 0, 0.06);
+}
+
+/* Tooltip on hover via title attribute — browser native. For a custom tooltip: */
+.ism-dietary-icon::after {
+	content: attr(title);
+	position: absolute;
+	bottom: calc(100% + 4px);
+	left: 50%;
+	transform: translateX(-50%);
+	background: #333;
+	color: #fff;
+	padding: 3px 7px;
+	border-radius: 3px;
+	font-size: 11px;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+	z-index: 10;
+}
+
+.ism-dietary-icon:hover::after {
+	opacity: 1;
+}
+
+/* =========================================================================
+   LAYOUT: Classic (default)
+   ========================================================================= */
+
+.ism-layout-classic .ism-items {
+	flex-direction: column;
+}
+
+.ism-layout-classic .ism-item {
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+}
+
+.ism-layout-classic .ism-item__content {
+	flex: 1;
+}
+
+/* =========================================================================
+   LAYOUT: Image
+   ========================================================================= */
+
+.ism-layout-image .ism-items {
+	flex-direction: column;
+	gap: var(--ism-gap);
+}
+
+.ism-layout-image .ism-item {
+	display: flex;
+	flex-direction: row;
+	align-items: stretch;
+}
+
+.ism-layout-image .ism-item__thumbnail {
+	width: 180px;
+	min-height: 120px;
+}
+
+.ism-layout-image .ism-item__thumbnail .ism-thumbnail-img {
+	width: 180px;
+	height: 100%;
+	object-fit: cover;
+}
+
+.ism-layout-image .ism-item__content {
+	flex: 1;
+}
+
+/* =========================================================================
+   LAYOUT: Grid
+   ========================================================================= */
+
+.ism-layout-grid .ism-items {
+	display: grid;
+	grid-template-columns: repeat(var(--ism-grid-cols, 2), 1fr);
+	gap: var(--ism-gap);
+}
+
+.ism-layout-grid .ism-item {
+	display: flex;
+	flex-direction: column;
+}
+
+.ism-layout-grid .ism-item__thumbnail {
+	width: 100%;
+	height: 180px;
+}
+
+.ism-layout-grid .ism-item__thumbnail .ism-thumbnail-img {
+	width: 100%;
+	height: 180px;
+	object-fit: cover;
+}
+
+.ism-layout-grid .ism-item__content {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.ism-layout-grid .ism-item__footer {
+	margin-top: auto;
+}
+
+/* Grid column variants */
+.ism-layout-grid.ism-columns-1 .ism-items { --ism-grid-cols: 1; }
+.ism-layout-grid.ism-columns-2 .ism-items { --ism-grid-cols: 2; }
+.ism-layout-grid.ism-columns-3 .ism-items { --ism-grid-cols: 3; }
+
+/* =========================================================================
+   Responsive
+   ========================================================================= */
+
+@media ( max-width: 768px ) {
+	.ism-layout-image .ism-item {
+		flex-direction: column;
+	}
+
+	.ism-layout-image .ism-item__thumbnail {
+		width: 100%;
+		min-height: 180px;
+	}
+
+	.ism-layout-image .ism-item__thumbnail .ism-thumbnail-img {
+		width: 100%;
+		height: 180px;
+	}
+
+	.ism-layout-grid .ism-items {
+		grid-template-columns: 1fr;
+	}
+
+	.ism-layout-classic .ism-item {
+		flex-direction: column;
+	}
+}
+
+@media ( max-width: 480px ) {
+	.ism-category-name {
+		font-size: 1.2em;
+	}
+
+	.ism-item__header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.ism-item__footer {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
